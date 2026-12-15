@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>MOSTAFA | Engineering & Innovation</title>
+
+<style>
+:root {
+  --bg: #090909;
+  --panel: #141414;
+  --gold: #d4af37;
+  --light: #f0d77a;
+  --text: #f2f2f2;
+  --muted: #aaa;
+  --line: rgba(212,175,55,.25);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .10;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(212,175,55,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212,175,55,.08) 1px, transparent 1px);
+  background-size: 55px 55px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,9,9,.96);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  font-size: 13px;
+  color: #ddd;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.lang-btn, .menu-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 14px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 55px;
+  padding: 70px 0;
+}
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 90px);
+  line-height: 1.05;
+  margin: 18px 0 10px;
+  letter-spacing: 3px;
+}
+
+.hero h2 {
+  font-size: 21px;
+  color: var(--light);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #bbb;
+  max-width: 570px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  margin: 5px 8px 5px 0;
+  border-radius: 3px;
+  transition: .3s;
+}
+
+.btn.primary {
+  background: var(--gold);
+  color: #090909;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: #090909;
+  transform: translateY(-3px);
+}
+
+.portrait-wrap {
+  width: min(340px, 100%);
+  aspect-ratio: 4 / 5;
+  margin: auto;
+  border: 1px solid var(--gold);
+  padding: 10px;
+  box-shadow: 0 0 45px rgba(212,175,55,.1);
+}
+
+.portrait-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}section {
+  padding: 85px 0;
+  border-top: 1px solid var(--line);
+}
+
+.section-title {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--gold);
+}
+
+.section-intro {
+  color: var(--muted);
+  margin-bottom: 35px;
+  max-width: 700px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 30px;
+}
+
+.panel, .card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 28px;
+  border-radius: 5px;
+}
+
+.panel h3, .card h3 {
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.panel p, .card p {
+  color: #bbb;
+}
+
+.info-list {
+  list-style: none;
+}
+
+.info-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  color: #ccc;
+}
+
+.info-list strong {
+  color: var(--light);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.card {
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+
+.card .number {
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  padding: 4px 10px;
+  font-size: 12px;
+  margin: 15px 5px 0 0;
+}
+
+.experience {
+  border-left: 2px solid var(--gold);
+  padding: 5px 0 5px 25px;
+  margin: 25px 0;
+}
+
+.experience h3 {
+  color: var(--light);
+}
+
+.experience p {
+  color: #aaa;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.skill {
+  background: #151515;
+  border: 1px solid var(--line);
+  padding: 12px 17px;
+  color: #ddd;
+  border-radius: 3px;
+  font-size: 14px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.contact-link {
+  display: block;
+  background: var(--panel);
+  padding: 18px;
+  border: 1px solid var(--line);
+  color: var(--light);
+  transition: .3s;
+}
+
+.contact-link:hover {
+  border-color: var(--gold);
+  transform: translateY(-3px);
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid var(--line);
+  color: #888;
+  font-size: 13px;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+[dir="rtl"] body {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+[dir="rtl"] .experience {
+  border-left: none;
+  border-right: 2px solid var(--gold);
+  padding: 5px 25px 5px 0;
+}
+
+[dir="rtl"] .btn {
+  margin: 5px 0 5px 8px;
+}
+
+@media(max-width:800px) {
+  .hero, .about-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero {
+    gap: 35px;
+    min-height: auto;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    right: 0;
+    background: #101010;
+    padding: 22px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  .cards, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 60px 0;
+  }
+}
+
+@media(max-width:420px) {
+  .logo {
+    font-size: 20px;
+  }
+
+  .hero h1 {
+    font-size: 49px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">MOSTAFA.</div>
+
+    <nav id="navigation">
+      <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="#about" data-en="About" data-ar="عني">About</a>
+      <a href="#projects" data-en="Projects" data-ar="المشاريع">Projects</a>
+      <a href="#experience" data-en="Experience" data-ar="الخبرات">Experience</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل معي">Contact</a>
+    </nav>
+
+    <div>
+      <button class="lang-btn" id="languageBtn" onclick="toggleLanguage()">العربية</button>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
+<div class="container hero" id="home">
+  <div>
+    <div class="eyebrow"
+      data-en="Engineering • Research • Innovation"
+      data-ar="الهندسة • البحث • الابتكار">
+      Engineering • Research • Innovation
+    </div>
+
+    <h1>MOSTAFA</h1>
+
+    <h2 data-en="Engineering & Innovation"
+        data-ar="الهندسة والابتكار">
+      Engineering & Innovation
+    </h2>
+
+    <p
+      data-en="A multidisciplinary thinker passionate about engineering, mechanical design, research and development, and creating practical solutions that make a meaningful impact."
+      data-ar="شخص متعدد الاهتمامات، شغوف بالهندسة والتصميم الميكانيكي والبحث والتطوير، وأسعى إلى ابتكار حلول عملية تترك أثرًا حقيقيًا ومفيدًا.">
+      A multidisciplinary thinker passionate about engineering, mechanical design, research and development, and creating practical solutions that make a meaningful impact.
+    </p>
+
+    <a class="btn primary" href="#projects"
+       data-en="Explore My Work"
+       data-ar="اكتشف مشاريعي">Explore My Work</a>
+
+    <a class="btn" href="#contact"
+       data-en="Contact Me"
+       data-ar="تواصل معي">Contact Me</a>
+  </div>
+
+  <div class="portrait-wrap">
+    <img src="assets/profile.jpg" alt="Mostafa portrait">
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+
+    <h2 class="section-title"
+        data-en="About <span>Me</span>"
+        data-ar="نبذة <span>عني</span>">
+      About <span>Me</span>
+    </h2>
+
+    <p class="section-intro"
+       data-en="My journey, interests and personal direction."
+       data-ar="رحلتي واهتماماتي وطموحاتي المهنية.">
+      My journey, interests and personal direction.
+    </p>
+
+    <div class="about-grid">
+
+      <div class="panel">
+        <h3 data-en="Who I Am" data-ar="من أنا؟">Who I Am</h3>
+
+        <p
+          data-en="I am currently studying Mechatronics and developing my knowledge in mechanical systems, engineering design and technical innovation. I believe every problem is an opportunity to learn, research and create a better solution. My interests extend to mechanical design, aerospace engineering, marine engineering and technology."
+          data-ar="أدرس حاليًا الميكاترونكس، وأعمل على تطوير معرفتي في الأنظمة الميكانيكية والتصميم الهندسي والابتكار التقني. أؤمن أن كل مشكلة تمثل فرصة للتعلم والبحث والوصول إلى حل أفضل. تمتد اهتماماتي إلى التصميم الميكانيكي وهندسة الطيران والهندسة البحرية والتكنولوجيا.">
+          I am currently studying Mechatronics and developing my knowledge in mechanical systems, engineering design and technical innovation.
+        </p>
+
+        <br>
+
+        <p
+          data-en="I enjoy exploring new fields, learning new skills, improving existing ideas and turning concepts into practical projects."
+          data-ar="أحب استكشاف المجالات الجديدة وتعلم مهارات مختلفة وتطوير الأفكار الموجودة وتحويل التصورات إلى مشروعات عملية.">
+          I enjoy exploring new fields, learning new skills, improving existing ideas and turning concepts into practical projects.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3 data-en="Personal Information"
+            data-ar="المعلومات الشخصية">
+          Personal Information
+        </h3>
+
+        <ul class="info-list">
+          <li>
+            <strong data-en="Full Name: " data-ar="الاسم: ">Full Name: </strong>
+            <span data-en="Mostafa Mohamed Fadlallah"
+                  data-ar="مصطفى محمد صلاح إسماعيل فضل الله">
+              Mostafa Mohamed Fadlallah
+            </span>
+          </li>
+
+          <li>
+            <strong data-en="Date of Birth: "
+                    data-ar="تاريخ الميلاد: ">Date of Birth: </strong>
+            11/12/2005
+          </li>
+
+          <li>
+            <strong data-en="Nationality: "
+                    data-ar="الجنسية: ">Nationality: </strong>
+            <span data-en="Egyptian" data-ar="مصري">Egyptian</span>
+          </li>
+
+          <li>
+            <strong data-en="Location: "
+                    data-ar="الموقع: ">Location: </strong>
+            <span data-en="Egypt" data-ar="مصر">Egypt</span>
+          </li>
+
+          <li>
+            <strong data-en="Education: "
+                    data-ar="التعليم: ">Education: </strong>
+            <span data-en="Mechatronics Student"
+                  data-ar="طالب ميكاترونكس">
+              Mechatronics Student
+            </span>
+          </li>
+
+          <li>
+            <strong data-en="Company: "
+                    data-ar="الشركة: ">Company: </strong>
+            IRON LOGIC
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section><section id="projects">
+  <div class="container">
+
+    <h2 class="section-title"
+        data-en="Featured <span>Projects</span>"
+        data-ar="أبرز <span>المشاريع</span>">
+      Featured <span>Projects</span>
+    </h2>
+
+    <p class="section-intro"
+       data-en="Ideas, initiatives and projects focused on engineering and development."
+       data-ar="أفكار ومبادرات ومشروعات تهتم بالهندسة والتطوير.">
+      Ideas, initiatives and projects focused on engineering and development.
+    </p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="number">01 / COMPANY</div>
+        <h3>IRON LOGIC</h3>
+
+        <p
+          data-en="Founder & Owner. An initiative focused on Research & Development (R&D) and Learning & Development (L&D), connecting technical thinking, practical skills and innovation."
+          data-ar="المؤسس والمالك. كيان يركز على البحث والتطوير (R&D) والتعلم والتطوير (L&D)، ويربط بين التفكير التقني والمهارات العملية والابتكار.">
+          Founder & Owner. An initiative focused on Research & Development (R&D) and Learning & Development (L&D).
+        </p>
+
+        <span class="tag">R&D</span>
+        <span class="tag">L&D</span>
+        <span class="tag">Innovation</span>
+      </div>
+
+      <div class="card">
+        <div class="number">02 / DEVELOPMENT INITIATIVE</div>
+        <h3>REVIVE NILE</h3>
+
+        <p
+          data-en="A concept for reviving river transportation as a sustainable connection for trade and development, supporting local manufacturing and reducing pressure on road transport."
+          data-ar="تصور لإحياء النقل النهري باعتباره وسيلة مستدامة لربط التجارة والتنمية، ودعم التصنيع المحلي وتقليل الضغط على النقل البري.">
+          A concept for reviving river transportation as a sustainable connection for trade and development.
+        </p>
+
+        <span class="tag">Marine Engineering</span>
+        <span class="tag">Sustainability</span>
+        <span class="tag">Development</span>
+      </div>
+
+      <div class="card">
+        <div class="number">03 / MECHANICAL DESIGN</div>
+        <h3 data-en="Mechanical Design"
+            data-ar="التصميم الميكانيكي">Mechanical Design</h3>
+
+        <p
+          data-en="Developing 3D models, engineering drawings and mechanical concepts using CAD tools, with a focus on continuous learning and practical application."
+          data-ar="تطوير النماذج ثلاثية الأبعاد والرسومات الهندسية والتصورات الميكانيكية باستخدام أدوات التصميم، مع التركيز على التعلم المستمر والتطبيق العملي.">
+          Developing 3D models, engineering drawings and mechanical concepts using CAD tools.
+        </p>
+
+        <span class="tag">SolidWorks</span>
+        <span class="tag">3D Modeling</span>
+        <span class="tag">CAD</span>
+      </div>
+
+      <div class="card">
+        <div class="number">04 / TECHNICAL WORK</div>
+        <h3 data-en="Industrial & Fabrication Work"
+            data-ar="الأعمال الصناعية والتصنيع">
+          Industrial & Fabrication Work
+        </h3>
+
+        <p
+          data-en="Practical experience and technical interest in welding, piping, steel structures, fabrication and automotive maintenance."
+          data-ar="خبرة واهتمام عملي في اللحام وأعمال المواسير والمنشآت المعدنية والتصنيع وصيانة السيارات.">
+          Practical experience and technical interest in welding, piping, steel structures, fabrication and automotive maintenance.
+        </p>
+
+        <span class="tag">Welding</span>
+        <span class="tag">Piping</span>
+        <span class="tag">Fabrication</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+
+    <h2 class="section-title"
+        data-en="Experience & <span>Education</span>"
+        data-ar="الخبرات و<span>التعليم</span>">
+      Experience & <span>Education</span>
+    </h2>
+
+    <p class="section-intro"
+       data-en="A combination of practical experience, technical learning and academic development."
+       data-ar="مزيج من الخبرة العملية والتعلم التقني والتطور الأكاديمي.">
+      A combination of practical experience, technical learning and academic development.
+    </p>
+
+    <div class="experience">
+      <h3 data-en="Mechatronics Student"
+          data-ar="طالب ميكاترونكس">Mechatronics Student</h3>
+
+      <p
+        data-en="Delta Technological University – Faculty of Industry and Energy."
+        data-ar="جامعة الدلتا التكنولوجية – كلية تكنولوجيا الصناعة والطاقة.">
+        Delta Technological University – Faculty of Industry and Energy.
+      </p>
+    </div>
+
+    <div class="experience">
+      <h3 data-en="Industrial Diploma – Cars & Heavy Equipment"
+          data-ar="دبلوم صناعي – سيارات ومعدات ثقيلة">
+        Industrial Diploma – Cars & Heavy Equipment
+      </h3>
+
+      <p
+        data-en="Technical education in automotive systems and heavy equipment."
+        data-ar="تعليم فني متخصص في أنظمة السيارات والمعدات الثقيلة.">
+        Technical education in automotive systems and heavy equipment.
+      </p>
+    </div>
+
+    <div class="experience">
+      <h3 data-en="Oil & Gas Project Experience"
+          data-ar="خبرات في مشروعات البترول والغاز">
+        Oil & Gas Project Experience
+      </h3>
+
+      <p
+        data-en="Practical work and project exposure in piping, steel structures, structural steel fabrication and welding, associated with projects involving Abu Qir Petroleum, Saipem, Baker Hughes, C7 and Petrobel."
+        data-ar="خبرة عملية ومشاركة في أعمال المواسير والمنشآت المعدنية وتصنيع الهياكل واللحام، ضمن مشروعات مرتبطة بأبو قير للبترول وسايبم وبيكر هيوز وC7 وبتروبل.">
+        Practical work and project exposure in piping, steel structures, structural steel fabrication and welding.
+      </p>
+    </div>
+
+    <div class="experience">
+      <h3 data-en="Automotive Maintenance"
+          data-ar="صيانة السيارات">Automotive Maintenance</h3>
+
+      <p
+        data-en="Practical knowledge of diesel and gasoline vehicle maintenance, troubleshooting and automotive modifications."
+        data-ar="معرفة عملية بصيانة سيارات الديزل والبنزين وتشخيص الأعطال وتعديلات السيارات.">
+        Practical knowledge of diesel and gasoline vehicle maintenance, troubleshooting and automotive modifications.
+      </p>
+    </div>
+
+    <h3 style="color:var(--gold);margin:35px 0 18px"
+        data-en="Technical Skills" data-ar="المهارات التقنية">
+      Technical Skills
+    </h3>
+
+    <div class="skills">
+      <span class="skill">Mechanical Systems</span>
+      <span class="skill">Welding</span>
+      <span class="skill">Piping Works</span>
+      <span class="skill">Steel Structures</span>
+      <span class="skill">Automotive Maintenance</span>
+      <span class="skill">SolidWorks</span>
+      <span class="skill">3D Modeling</span>
+      <span class="skill">Engineering Drawings</span>
+      <span class="skill">Research & Development</span>
+      <span class="skill">Problem Solving</span>
+      <span class="skill">Adobe Photoshop</span>
+      <span class="skill">Graphic Design</span>
+      <span class="skill">Creative Thinking</span>
+      <span class="skill">Technical Learning</span>
+    </div>
+
+    <h3 style="color:var(--gold);margin:35px 0 18px"
+        data-en="Languages" data-ar="اللغات">
+      Languages
+    </h3>
+
+    <div class="skills">
+      <span class="skill"
+            data-en="Arabic – Native"
+            data-ar="العربية – اللغة الأم">
+        Arabic – Native
+      </span>
+
+      <span class="skill"
+            data-en="English – Good comprehension, developing spoken fluency"
+            data-ar="الإنجليزية – فهم جيد مع تطوير مهارة التحدث">
+        English – Good comprehension, developing spoken fluency
+      </span>
+    </div>
+
+  </div>
+</section><section id="contact">
+  <div class="container">
+
+    <h2 class="section-title"
+        data-en="Get In <span>Touch</span>"
+        data-ar="تواصل <span>معي</span>">
+      Get In <span>Touch</span>
+    </h2>
+
+    <p class="section-intro"
+       data-en="For collaboration, projects, opportunities and professional connections."
+       data-ar="للتعاون والمشروعات والفرص والتواصل المهني.">
+      For collaboration, projects, opportunities and professional connections.
+    </p>
+
+    <div class="contact-grid">
+
+      <a class="contact-link"
+         href="https://wa.me/201279071813"
+         target="_blank" rel="noopener">
+        WhatsApp – Personal
+      </a>
+
+      <a class="contact-link"
+         href="https://wa.me/201550033870"
+         target="_blank" rel="noopener">
+        IRON LOGIC – WhatsApp
+      </a>
+
+      <a class="contact-link"
+         href="https://www.facebook.com/share/1CeR3puN8w/"
+         target="_blank" rel="noopener">
+        Facebook – Personal
+      </a>
+
+      <a class="contact-link"
+         href="https://www.facebook.com/share/1EJfyFujpN/"
+         target="_blank" rel="noopener">
+        IRON LOGIC – Facebook
+      </a>
+
+      <a class="contact-link"
+         href="https://www.instagram.com/fdlallah_f15/"
+         target="_blank" rel="noopener">
+        Instagram
+      </a>
+
+      <a class="contact-link"
+         href="https://www.linkedin.com/in/mostafa-fadlallah-82a16844b"
+         target="_blank" rel="noopener">
+        LinkedIn
+      </a>
+
+      <a class="contact-link" href="tel:+201041828118">
+        Call: +20 10 41828118
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    © <span id="year"></span>
+    <span>MOSTAFA</span> — Engineering & Innovation
+  </p>
+
+  <p
+    data-en="Built with ambition, creativity and purpose."
+    data-ar="بُني بالطموح والإبداع والهدف.">
+    Built with ambition, creativity and purpose.
+  </p>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir =
+    currentLanguage === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    const translation =
+      element.getAttribute("data-" + currentLanguage);
+
+    if (translation !== null) {
+      element.innerHTML = translation;
+    }
+  });
+
+  document.getElementById("languageBtn").textContent =
+    currentLanguage === "en" ? "العربية" : "English";
+}
+
+function toggleMenu() {
+  document.getElementById("navigation")
+    .classList.toggle("open");
+}
+
+document.querySelectorAll("#navigation a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navigation")
+      .classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
+<main>
